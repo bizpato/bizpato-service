@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="民泊管理バンクのプラン・オプション一覧。基本プラン、スタンダード、プレミアムの3プランと8種類のオプションから、運営スタイルに応じて選択可能。">
+<meta property="og:title" content="民泊管理バンク サービス概要">
+<meta property="og:description" content="プラン&オプションの全体像">
+<meta property="og:type" content="website">
+<title>民泊管理バンク サービス概要</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2e4a;
+    --navy-light: #2a4a70;
+    --sky: #d7f0ff;
+    --red: #ea4d3c;
+    --yellow: #fff050;
+    --gray-50: #fafafa;
+    --gray-100: #f3f3f3;
+    --gray-200: #e5e5e5;
+    --gray-500: #737373;
+    --gray-700: #404040;
+    --gray-900: #1a1a1a;
+    --text: #1a1a1a;
+    --border: #e5e5e5;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+    background: var(--gray-50);
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Nav */
+  .topnav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.95);
+  }
+  .topnav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .topnav-logo {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .topnav-menu {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .topnav-menu a {
+    color: var(--gray-700);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+  .topnav-menu a:hover {
+    background: var(--gray-100);
+    color: var(--navy);
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+    background: var(--white);
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 32px 0 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+  .hero .tag {
+    display: inline-block;
+    background: var(--sky);
+    color: var(--navy);
+    padding: 5px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+  }
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .hero .subtitle {
+    color: var(--gray-500);
+    font-size: 16px;
+  }
+  .hero .version {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--gray-500);
+  }
+
+  /* Section */
+  section {
+    margin-bottom: 72px;
+  }
+  section:last-child {
+    margin-bottom: 0;
+  }
+  .section-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-title .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .section-subtitle {
+    color: var(--gray-500);
+    font-size: 14px;
+    margin-bottom: 28px;
+    padding-left: 50px;
+  }
+
+  /* Note */
+  .note {
+    background: #fffbe6;
+    border-left: 3px solid var(--yellow);
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: var(--gray-700);
+    border-radius: 4px;
+    line-height: 1.6;
+  }
+  .note strong { color: var(--navy); }
+  .note-red {
+    background: #fff2f0;
+    border-left: 3px solid var(--red);
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: var(--gray-700);
+    border-radius: 4px;
+    line-height: 1.6;
+  }
+  .note-red strong { color: var(--red); }
+
+  /* Concept */
+  .concept {
+    background: var(--gray-50);
+    border-radius: 16px;
+    padding: 40px 32px;
+    text-align: center;
+  }
+  .concept-lead {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+  .concept-flow {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .concept-step {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    min-width: 200px;
+    text-align: left;
+    position: relative;
+    transition: transform 0.15s;
+  }
+  .concept-step:hover {
+    transform: translateY(-2px);
+    border-color: var(--navy);
+  }
+  .concept-step + .concept-step { margin-left: 32px; }
+  .concept-step + .concept-step::before {
+    content: "→";
+    position: absolute;
+    left: -28px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 22px;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .step-num {
+    font-size: 11px;
+    color: var(--red);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .step-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .step-desc {
+    font-size: 12px;
+    color: var(--gray-500);
+    line-height: 1.5;
+  }
+
+  /* Plan Cards */
+  .plan-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+  .plan-card {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s;
+  }
+  .plan-card:hover {
+    transform: translateY(-4px);
+  }
+  .plan-card.spotlight {
+    border-color: var(--navy);
+    box-shadow: 0 4px 20px rgba(26,46,74,0.1);
+  }
+  .plan-badge {
+    display: inline-block;
+    background: var(--sky);
+    color: var(--navy);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+    align-self: flex-start;
+  }
+  .plan-card.spotlight .plan-badge {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .plan-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .plan-tagline {
+    font-size: 13px;
+    color: var(--gray-500);
+    margin-bottom: 20px;
+    min-height: 40px;
+    line-height: 1.5;
+  }
+  .plan-price {
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-bottom: 4px;
+  }
+  .plan-price-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+  .plan-price-suffix {
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-bottom: 20px;
+    min-height: 32px;
+    line-height: 1.5;
+  }
+  .plan-includes-label {
+    font-size: 11px;
+    color: var(--red);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border);
+  }
+  .plan-includes {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .plan-includes li {
+    font-size: 13px;
+    padding: 5px 0 5px 20px;
+    position: relative;
+    color: var(--gray-700);
+    line-height: 1.5;
+  }
+  .plan-includes li::before {
+    content: "●";
+    color: var(--navy);
+    position: absolute;
+    left: 0;
+    font-size: 10px;
+    top: 7px;
+  }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    font-size: 13px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--gray-50);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+  th.plan-col {
+    text-align: center;
+    background: var(--sky);
+  }
+  td.check {
+    text-align: center;
+    font-size: 14px;
+  }
+  td.check.yes { color: var(--red); font-weight: 700; }
+  td.check.no { color: var(--gray-200); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--gray-50); }
+
+  /* OP Grid */
+  .op-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .op-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s;
+  }
+  .op-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--navy);
+  }
+  .op-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .op-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .op-price {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--red);
+    white-space: nowrap;
+  }
+  .op-desc {
+    font-size: 13px;
+    color: var(--gray-700);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  .op-question {
+    font-size: 12px;
+    color: var(--gray-500);
+    background: var(--gray-50);
+    padding: 9px 12px;
+    border-radius: 6px;
+    border-left: 3px solid var(--yellow);
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .op-conditions {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    font-size: 11px;
+    color: var(--gray-500);
+    line-height: 1.6;
+  }
+  .op-conditions strong {
+    color: var(--navy);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Combinations */
+  .combo-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .combo-item {
+    background: var(--gray-50);
+    border-radius: 8px;
+    padding: 16px 18px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .combo-item strong {
+    color: var(--navy);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .combo-item.warn {
+    background: #fff2f0;
+    border-left: 3px solid var(--red);
+  }
+
+  /* Change Rule */
+  .change-rule {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .change-card {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 26px;
+  }
+  .change-card.upgrade {
+    border-color: var(--navy);
+  }
+  .change-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .change-arrow {
+    background: var(--sky);
+    color: var(--navy);
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  .change-card.upgrade .change-arrow {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .change-rule-item {
+    font-size: 13px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    color: var(--gray-700);
+    line-height: 1.6;
+  }
+  .change-rule-item:last-child {
+    border-bottom: none;
+  }
+  .change-rule-item strong {
+    color: var(--navy);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Tax */
+  .tax-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+  .tax-card {
+    background: var(--gray-50);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .tax-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .tax-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .tax-list li {
+    font-size: 13px;
+    padding: 7px 0 7px 20px;
+    position: relative;
+    color: var(--gray-700);
+    line-height: 1.6;
+  }
+  .tax-list li::before {
+    content: "●";
+    position: absolute;
+    left: 0;
+    font-size: 10px;
+    top: 12px;
+  }
+  .tax-list.host li::before { color: var(--red); }
+  .tax-list.bizpato li::before { color: var(--navy); }
+
+  /* Summary */
+  .summary {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+  }
+  .summary h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+    color: var(--white);
+  }
+  .summary h2:not(:first-child) {
+    margin-top: 32px;
+  }
+  .summary p {
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .summary ul {
+    padding-left: 20px;
+    margin-top: 8px;
+  }
+  .summary li {
+    color: rgba(255,255,255,0.9);
+    font-size: 14px;
+    margin-bottom: 6px;
+    line-height: 1.6;
+  }
+  .summary table {
+    background: transparent;
+    border-color: rgba(255,255,255,0.2);
+  }
+  .summary th {
+    background: rgba(255,255,255,0.1);
+    color: var(--white);
+  }
+  .summary td {
+    color: var(--white);
+    border-color: rgba(255,255,255,0.2);
+  }
+
+  /* Footer */
+  .footer {
+    background: var(--gray-900);
+    color: var(--gray-500);
+    padding: 40px 32px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .footer a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+  }
+  .footer a:hover {
+    color: var(--white);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .plan-grid { grid-template-columns: 1fr; }
+    .op-grid { grid-template-columns: 1fr; }
+    .combo-list { grid-template-columns: 1fr; }
+    .change-rule { grid-template-columns: 1fr; }
+    .tax-grid { grid-template-columns: 1fr; }
+    .concept-step + .concept-step { margin-left: 0; margin-top: 32px; }
+    .concept-step + .concept-step::before {
+      left: 50%;
+      top: -28px;
+      transform: translateX(-50%);
+    }
+    .hero h1 { font-size: 28px; }
+    .container { padding: 32px 20px 60px; }
+    .topnav-inner { padding: 12px 20px; }
+    .topnav-menu { gap: 2px; }
+    .topnav-menu a { font-size: 12px; padding: 5px 8px; }
+    .section-title { font-size: 20px; }
+    .summary { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Nav -->
+<nav class="topnav">
+<div class="topnav-inner">
+<div class="topnav-logo">民泊管理バンク</div>
+<div class="topnav-menu">
+<a href="#overview">全体像</a>
+<a href="#plans">プラン</a>
+<a href="#comparison">比較</a>
+<a href="#options">OP</a>
+<a href="#rules">組合せ</a>
+<a href="#costs">継続費用</a>
+<a href="#change">プラン変更</a>
+<a href="#tax">宿泊税</a>
+<a href="#schedule">開業期間</a>
+</div>
+</div>
+</nav>
+
+<div class="container">
+
+<!-- Hero -->
+<div class="hero">
+<span class="tag">SERVICE OVERVIEW</span>
+<h1>民泊管理バンク サービス概要</h1>
+<p class="subtitle">プラン&オプションの全体像</p>
+<p class="version">v0.2 / 2026年7月</p>
+</div>
+
+<!-- 1. Overview -->
+<section id="overview">
+<h2 class="section-title"><span class="num">1</span>サービス全体像</h2>
+<p class="section-subtitle">民泊管理バンクの位置づけと対応範囲</p>
+<div class="concept">
+<p class="concept-lead">「チェックイン自動化」と「宿泊者名簿の取得」を中核に、<br>プラン階層+オプションで段階的にサポート範囲を拡大</p>
+<div class="concept-flow">
+<div class="concept-step">
+<div class="step-num">BASIC</div>
+<div class="step-name">基本プラン</div>
+<div class="step-desc">法令対応<br>(チェックインシステム+管理業者契約)</div>
+</div>
+<div class="concept-step">
+<div class="step-num">STANDARD</div>
+<div class="step-name">スタンダード</div>
+<div class="step-desc">運営代行<br>(24時間対応・清掃手配・レビュー)</div>
+</div>
+<div class="concept-step">
+<div class="step-num">PREMIUM</div>
+<div class="step-name">プレミアム</div>
+<div class="step-desc">フルおまかせ<br>(OTA運営も弊社)</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 2. Plans -->
+<section id="plans">
+<h2 class="section-title"><span class="num">2</span>プラン一覧</h2>
+<p class="section-subtitle">3つのプランから、運営スタイルに応じて選択</p>
+<div class="plan-grid">
+<div class="plan-card">
+<span class="plan-badge">BASIC</span>
+<div class="plan-name">基本プラン</div>
+<div class="plan-tagline">法令対応に特化<br>(管理業者契約+チェックインシステム)</div>
+<div class="plan-price">月額(税抜)</div>
+<div class="plan-price-value">19,800円</div>
+<div class="plan-price-suffix">初期費用: 34,800円(税抜)</div>
+<div class="plan-includes-label">含まれる範囲</div>
+<ul class="plan-includes">
+<li>住宅宿泊管理業者としての委託契約</li>
+<li>チェックインシステム(SmartInn)</li>
+<li>宿泊者名簿クラウド保管(3年)</li>
+<li>SmartInn自動送信メール</li>
+<li>スマートロック連携設定</li>
+</ul>
+</div>
+<div class="plan-card spotlight">
+<span class="plan-badge">STANDARD</span>
+<div class="plan-name">スタンダード</div>
+<div class="plan-tagline">運営代行<br>(24時間対応・清掃手配・レビュー含む)</div>
+<div class="plan-price">月額(税抜)</div>
+<div class="plan-price-value">69,800円</div>
+<div class="plan-price-suffix">初期費用: 98,000円(税別)<br>※予約サイトセットアップ・ハウスマニュアル含む</div>
+<div class="plan-includes-label">含まれる範囲(基本プランに加えて)</div>
+<ul class="plan-includes">
+<li>24時間ゲスト対応(日英・60分以内)</li>
+<li>レビュー対応</li>
+<li>緊急時電話対応</li>
+<li>清掃手配・完了確認</li>
+<li>予約サイトセットアップ(標準含有)</li>
+<li>ハウスマニュアル作成(標準含有)</li>
+<li>OTA自動送信メール</li>
+</ul>
+</div>
+<div class="plan-card">
+<span class="plan-badge">PREMIUM</span>
+<div class="plan-name">プレミアム</div>
+<div class="plan-tagline">フルおまかせ<br>(OTAアカウントも弊社保有)</div>
+<div class="plan-price">成果報酬型</div>
+<div class="plan-price-value">売上連動 20%</div>
+<div class="plan-price-suffix">(月間売上−予約サイト手数料) × 20%<br>初期: 3室400,000円〜(税抜)</div>
+<div class="plan-includes-label">含まれる範囲(スタンダードに加えて)</div>
+<ul class="plan-includes">
+<li>OTAアカウント弊社保有</li>
+<li>初期セットアップ相当</li>
+<li>清掃契約(CX9と弊社契約)</li>
+<li>写真撮影・料金調整(弊社対応)</li>
+<li>本人確認(AGORA経由)</li>
+<li>防犯カメラ(Tapo必須)</li>
+</ul>
+</div>
+</div>
+<div class="note-red" style="margin-top:24px;"><strong>【2026年改定】スタンダードプラン料金体系:</strong> 初期費用98,000円(税別)に予約サイトセットアップ・ハウスマニュアル作成を標準含有。従来別途150,000円だった予約サイトセットアップが必須化され、リスティング品質を弊社で一律担保する体制に変更しました。乗り換えの場合も初期費用の減額はなく、必要に応じてリスティング修正で対応します。</div>
+<div class="note" style="margin-top:16px;"><strong>プレミアム受託条件:</strong> 東京23区内 / 旅館業のみ / 集合住宅3室以上 / 月売上予測 35万円/室以上 / Airbnbペナルティ歴なし</div>
+</section>
+
+<!-- 3. Comparison -->
+<section id="comparison">
+<h2 class="section-title"><span class="num">3</span>プラン比較表</h2>
+<p class="section-subtitle">各プランの対応範囲を項目別に比較</p>
+<table>
+<thead>
+<tr><th>項目</th><th class="plan-col">基本</th><th class="plan-col">スタンダード</th><th class="plan-col">プレミアム</th></tr>
+</thead>
+<tbody>
+<tr><td>管理業者契約</td><td class="check yes">✓</td><td class="check yes">✓</td><td class="check yes">✓</td></tr>
+<tr><td>チェックインシステム(SmartInn)</td><td class="check yes">✓</td><td class="check yes">✓</td><td class="check yes">✓</td></tr>
+<tr><td>宿泊者名簿保管(3年)</td><td class="check yes">✓</td><td class="check yes">✓</td><td class="check yes">✓</td></tr>
+<tr><td>スマートロック連携</td><td class="check yes">✓</td><td class="check yes">✓</td><td class="check yes">✓</td></tr>
+<tr><td>24時間ゲスト対応</td><td class="check no">─</td><td class="check yes">✓</td><td class="check yes">✓</td></tr>
+<tr><td>レビュー対応</td><td class="check no">─</td><td class="check yes">✓</td><td class="check yes">✓</td></tr>
+<tr><td>清掃手配</td><td class="check no">─</td><td class="check yes">✓</td><td class="check yes">✓</td></tr>
+<tr><td>OTAアカウント</td><td class="check no">対象外</td><td class="check">ホスト名義</td><td class="check">弊社名義</td></tr>
+<tr><td>予約サイトセットアップ</td><td class="check no">OP別途</td><td class="check yes">✓ 含まれる</td><td class="check yes">✓ 含まれる</td></tr>
+<tr><td>ハウスマニュアル作成</td><td class="check no">OP別途</td><td class="check yes">✓ 含まれる</td><td class="check yes">✓ 含まれる</td></tr>
+<tr><td>OTA自動送信メール</td><td class="check no">─</td><td class="check yes">✓</td><td class="check yes">✓</td></tr>
+<tr><td>料金調整</td><td class="check no">対象外</td><td class="check no">OP別途</td><td class="check yes">✓ 含まれる</td></tr>
+<tr><td>本人確認</td><td class="check no">OP別途</td><td class="check no">OP別途</td><td class="check yes">✓ 含まれる</td></tr>
+<tr><td>防犯カメラ(Tapo)</td><td class="check no">対象外</td><td class="check no">任意</td><td class="check yes">✓ 必須</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- 4. Options -->
+<section id="options">
+<h2 class="section-title"><span class="num">4</span>オプション一覧</h2>
+<p class="section-subtitle">全8種類のオプション。プラン契約と組み合わせて必要な機能だけを追加可能</p>
+<div class="op-grid">
+<div class="op-card">
+<div class="op-header"><div class="op-name">予約サイトセットアップOP</div><div class="op-price">150,000円</div></div>
+<p class="op-desc">Airbnb/Bookingへのリスティング掲載作業を代行。物件情報設定・Beds24連動・自動送信メール作成まで一括対応。</p>
+<p class="op-question">Airbnb・Bookingへのリスティング掲載作業を、ご自身で行うご予定ですか?</p>
+<div class="op-conditions"><strong>備考</strong>スタンダードプランには標準含有。単品契約時はBeds24月額4,580円〜が別途必要。Beds24連携OPと重複契約不可。</div>
+</div>
+<div class="op-card">
+<div class="op-header"><div class="op-name">Beds24連携OP</div><div class="op-price">30,000円</div></div>
+<p class="op-desc">Beds24とOTAの連携設定を代行。Beds24アカウント作成・OTA連携・料金設定まで対応。</p>
+<p class="op-question">Beds24とOTAの連携設定を、ご自身で行うご予定ですか?</p>
+<div class="op-conditions"><strong>備考</strong>Beds24月額4,580円〜が別途必要。予約サイトセットアップOPと重複契約不可。</div>
+</div>
+<div class="op-card">
+<div class="op-header"><div class="op-name">ハウスマニュアルOP</div><div class="op-price">50,000円</div></div>
+<p class="op-desc">ハウスマニュアルの作成を代行。チェックイン方法・設備利用方法・ハウスルールを網羅。</p>
+<p class="op-question">ハウスマニュアルの作成を、ご自身で行うご予定ですか?</p>
+<div class="op-conditions"><strong>備考</strong>スタンダード・プレミアムには標準含有。設備写真は10点まで。</div>
+</div>
+<div class="op-card">
+<div class="op-header"><div class="op-name">写真撮影OP</div><div class="op-price">100,000円</div></div>
+<p class="op-desc">物件写真・設備写真・小物写真・物件案内動画を弊社カメラマンが撮影。</p>
+<p class="op-question">物件写真・動画の準備を、ご自身で行うご予定ですか?</p>
+<div class="op-conditions"><strong>備考</strong>交通費込み。全国対応。物件単位で発注(複数物件は物件数分)。</div>
+</div>
+<div class="op-card">
+<div class="op-header"><div class="op-name">避難経路図OP</div><div class="op-price">30,000円</div></div>
+<p class="op-desc">物件内に設置する避難経路図を作成。消防提出可能な形式。</p>
+<p class="op-question">避難経路図の作成を、ご自身で行うご予定ですか?</p>
+<div class="op-conditions"><strong>備考</strong>間取り図の提供が前提。旅館業・特区民泊では必須書類。</div>
+</div>
+<div class="op-card">
+<div class="op-header"><div class="op-name">初期セットアップOP</div><div class="op-price">400,000円</div></div>
+<p class="op-desc">開業準備一式を代行。予約サイトSU・ハウスマニュアル・写真撮影・鍵設置・備品準備等を包括。</p>
+<p class="op-question">開業準備を、ご自身で行うご予定ですか?</p>
+<div class="op-conditions"><strong>受託要件</strong>東京23区限定 / CX9契約必須 / 単品契約可<br>予約サイトSU・ハウスマニュアル・写真撮影OPを含む</div>
+</div>
+<div class="op-card">
+<div class="op-header"><div class="op-name">料金調整OP</div><div class="op-price">月額 20,000円</div></div>
+<p class="op-desc">PriceLabsを利用した動的料金調整。割引設定・プロモーションまで週1回程度で最適化。</p>
+<p class="op-question">宿泊価格の調整を、ご自身で行うご予定ですか?</p>
+<div class="op-conditions"><strong>備考</strong>別途PriceLabs実費 5,000円/リスティング/月。掲載OTAパターン(Airbnbのみ/Bookingのみ/Beds24)による。</div>
+</div>
+<div class="op-card">
+<div class="op-header"><div class="op-name">本人確認OP</div><div class="op-price">月額 6,000円/室</div></div>
+<p class="op-desc">チェックイン時のビデオ通話による本人確認(AGORA担当者対応)。宿泊者名簿の確実な取得。</p>
+<p class="op-question">チェックイン時の本人確認を、ご自身で行うご予定ですか?</p>
+<div class="op-conditions"><strong>受託要件・料金</strong>4名まで6,000円、5名以上+1,000円/人。基本/スタンダード/プレミアムのいずれかとセット必須。SmartInn+Beds24連携必須。タブレット端末が必要(約40,000円)。</div>
+</div>
+</div>
+</section>
+
+<!-- 5. Rules -->
+<section id="rules">
+<h2 class="section-title"><span class="num">5</span>プラン×OP 組み合わせルール</h2>
+<p class="section-subtitle">プランとオプションの組み合わせに関する重要な制約</p>
+<div class="combo-list">
+<div class="combo-item"><strong>契約単位は「物件単位」</strong>ホスト単位ではなく物件単位。同一ホストが複数物件で異なるプラン契約可能。</div>
+<div class="combo-item"><strong>プレミアムは受託条件あり</strong>東京23区+旅館業+集合住宅3室以上+月35万円/室以上の売上予測が必須。</div>
+<div class="combo-item warn"><strong>予約サイトSU OP ×Beds24連携OP</strong>重複契約不可(予約サイトSUに含まれる)。</div>
+<div class="combo-item warn"><strong>本人確認OPはプラン契約必須</strong>単品契約不可。基本/スタンダード/プレミアムのいずれかとセット必須。SmartInn+Beds24連携必須。</div>
+<div class="combo-item"><strong>初期セットアップOPは単品契約可</strong>予約サイトSU・ハウスマニュアル・写真撮影OPを含むパッケージ。東京23区+CX9限定。</div>
+<div class="combo-item"><strong>スタンダード/プレミアムはBeds24連携必須</strong>Airbnb・Booking・弊社宛通知可能なOTAを掲載可。</div>
+<div class="combo-item"><strong>Beds24紐付けは「物件単位」</strong>同一Beds24アカウント内でも紐付け済み物件と未紐付け物件が混在可能。</div>
+<div class="combo-item"><strong>料金調整OPは掲載OTA依存</strong>Airbnbのみ・Bookingのみ・Beds24(2OTA以上)の3パターンで内容が変わる。</div>
+</div>
+</section>
+
+<!-- 6. Costs -->
+<section id="costs">
+<h2 class="section-title"><span class="num">6</span>ホスト負担の継続費用</h2>
+<p class="section-subtitle">プラン月額に加えてホストが継続的に負担する費用</p>
+<table>
+<thead>
+<tr><th>費用項目</th><th>料金</th><th class="plan-col">基本</th><th class="plan-col">スタンダード</th><th class="plan-col">プレミアム</th></tr>
+</thead>
+<tbody>
+<tr><td>Beds24</td><td>4,580円〜/月</td><td class="check">連携時のみ</td><td class="check yes">必須</td><td class="check yes">必須</td></tr>
+<tr><td>RemoteLOCK ビジネススタンダード</td><td>2,200円/月・台</td><td class="check">採用時</td><td class="check">採用時</td><td class="check">採用時</td></tr>
+<tr><td>Tapo TapoCareベーシック</td><td>400円〜/月・台</td><td class="check no">対象外</td><td class="check">任意採用</td><td class="check yes">必須</td></tr>
+<tr><td>Stripe Connect</td><td>200円/月+手数料</td><td class="check no">対象外</td><td class="check">Booking利用時</td><td class="check">Booking利用時</td></tr>
+<tr><td>PriceLabs</td><td>5,000円/リスティング/月</td><td class="check no">対象外</td><td class="check">料金調整OP契約時</td><td class="check yes">標準</td></tr>
+<tr><td>AGORA(本人確認)</td><td>6,000円(税別)/室4名</td><td class="check">本人確認OP契約時</td><td class="check">本人確認OP契約時</td><td class="check yes">標準</td></tr>
+<tr><td>火災保険(事業用)</td><td>保険会社による</td><td class="check">任意</td><td class="check">任意</td><td class="check yes">必須</td></tr>
+</tbody>
+</table>
+<div class="note" style="margin-top:16px;"><strong>プレミアム成果報酬計算式:</strong> (月間売上(税込) − 予約サイト手数料) × 20%(税込) / 月間売上=宿泊料+清掃費+その他料金の合計税込額 / OTA手数料は成果報酬計算前に控除</div>
+</section>
+
+<!-- 7. Change Rule -->
+<section id="change">
+<h2 class="section-title"><span class="num">7</span>プラン変更ルール</h2>
+<p class="section-subtitle">契約中のプランを他プランに変更する際の条件・タイミング</p>
+<div class="change-rule">
+<div class="change-card upgrade">
+<div class="change-title">アップグレード<span class="change-arrow">基本 → スタンダード</span></div>
+<div class="change-rule-item"><strong>変更タイミング</strong>各月10日までの合意で、翌々月1日から適用開始</div>
+<div class="change-rule-item"><strong>移行期間の対応</strong>適用開始までの期間でOTA掲載などの準備作業を実施</div>
+<div class="change-rule-item"><strong>初期費用</strong>スタンダードの初期費用 98,000円(税別)を申し受け</div>
+<div class="change-rule-item"><strong>初期費用の免除条件</strong>基本プランで予約サイトセットアップオプションが付帯していた場合は全額免除</div>
+</div>
+<div class="change-card">
+<div class="change-title">ダウングレード<span class="change-arrow">スタンダード → 基本</span></div>
+<div class="change-rule-item"><strong>変更タイミング</strong>各月10日までの合意で、翌月1日から変更可能</div>
+<div class="change-rule-item"><strong>初期費用</strong>発生なし</div>
+<div class="change-rule-item"><strong>備考</strong>スタンダード契約中の各種設定(OTA・Beds24等)は契約者(ホスト)へ引き継ぎ</div>
+</div>
+</div>
+<div class="note"><strong>合意期限のイメージ:</strong> 例えば「3月10日までに合意 → 4月1日から適用(ダウングレード)/ 5月1日から適用(アップグレード)」となります。11日以降の合意は、その次の月10日締切に持ち越しとなります。</div>
+</section>
+
+<!-- 8. Tax -->
+<section id="tax">
+<h2 class="section-title"><span class="num">8</span>宿泊税対応</h2>
+<p class="section-subtitle">宿泊税を導入する自治体が増えているため、責任分界を明確に整理</p>
+<div class="note-red"><strong>基本方針:</strong> 対象可否・税額の確認、申告・納付は<strong>ホスト様の責任</strong>です。弊社は「金額・内容の指定をいただいた場合」のみ、OTAでの徴収設定を代行します。</div>
+<div class="tax-grid">
+<div class="tax-card">
+<div class="tax-card-title" style="color:#ea4d3c;">ホスト様の対応事項</div>
+<ul class="tax-list host">
+<li>物件所在地の宿泊税対象可否の確認(都道府県・市町村)</li>
+<li>税額・届出方法の確認</li>
+<li>特別徴収義務者の届出(自治体)</li>
+<li>Airbnb納税義務者番号の取得(Airbnb利用時)</li>
+<li>徴収金額・徴収方法の指定</li>
+<li>徴収額と納税額の差額管理</li>
+<li>申告・納付(定期)</li>
+</ul>
+</div>
+<div class="tax-card">
+<div class="tax-card-title" style="color:#1a2e4a;">弊社の対応事項</div>
+<ul class="tax-list bizpato">
+<li>セットアップ時に対象可否確認の案内</li>
+<li>ホスト指定内容に基づくOTAでの徴収設定代行</li>
+<li>着手前チェックリストの確認(自治体確認・届出済・番号取得済)</li>
+<li>責任分界に関する書面同意の取得</li>
+</ul>
+</div>
+</div>
+<div class="note"><strong>制約事項:</strong> 税額の判断や申告の助言は税理士の独占業務に抵触するおそれがあるため、弊社では対応いたしません。エリア判定・税額確認は自治体または税理士にご相談ください。</div>
+<div class="note"><strong>OTA別の徴収方式(参考):</strong><br><b>Airbnb:</b> 自動納付は一部エリアのみ。Beds24経由の場合もAirbnb上での宿泊税納税義務者番号の登録が必要(Beds24公式回答)。<br><b>Booking:</b> 人数連動の税徴収はオンライン決済対象外のため、サービス料(1泊あたり定額)での徴収に切替。実際の納税額は宿泊者名簿ベースで実人数×泊数で算出・申告が必要。</div>
+</section>
+
+<!-- 9. Schedule -->
+<section id="schedule">
+<h2 class="section-title"><span class="num">9</span>開業までの期間</h2>
+<p class="section-subtitle">契約から公開までの標準スケジュール</p>
+<table>
+<thead>
+<tr><th>パターン</th><th style="text-align:center;">営業日</th><th style="text-align:center;">暦日</th><th>クリティカルパス</th></tr>
+</thead>
+<tbody>
+<tr><td>基本プラン(Beds24連携なし)</td><td style="text-align:center;">17BD</td><td style="text-align:center;">24日</td><td>行政申請・届出番号取得</td></tr>
+<tr><td>基本プラン(Beds24・RemoteLOCK連携あり)</td><td style="text-align:center;">32BD</td><td style="text-align:center;">45日</td><td>Beds24新規連動(通常4営業日、最長2週間〜1ヶ月)</td></tr>
+<tr><td>スタンダード</td><td style="text-align:center;">32BD</td><td style="text-align:center;">45日</td><td>Beds24連動+行政手続き+Booking届出番号取得後リスティング作成</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- 10. Summary -->
+<section id="summary">
+<h2 class="section-title"><span class="num">10</span>補足情報</h2>
+<div class="summary">
+<h2>受託可否まとめ</h2>
+<table>
+<thead>
+<tr><th>営業形態</th><th style="text-align:center;">基本</th><th style="text-align:center;">スタンダード</th><th style="text-align:center;">プレミアム</th></tr>
+</thead>
+<tbody>
+<tr><td>旅館業</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td></tr>
+<tr><td>民泊新法</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">×</td></tr>
+<tr><td>特区民泊</td><td style="text-align:center;">△</td><td style="text-align:center;">×</td><td style="text-align:center;">×</td></tr>
+</tbody>
+</table>
+<p style="margin-top:16px; font-size:12px;">※ 民泊新法×無資格の場合は弊社住宅宿泊管理業者契約が必須</p>
+<h2>駆けつけ要件</h2>
+<ul>
+<li>民泊新法: 30分以内</li>
+<li>旅館業・特区民泊: 10分以内</li>
+<li>駆けつけ業者: 弊社=紹介のみ、契約=ホスト直接</li>
+</ul>
+<h2>その他重要事項</h2>
+<ul>
+<li>弊社=住宅宿泊管理業者(国土交通大臣登録第F02725号)</li>
+<li>SmartInn=弊社アカウント、解約後3年間休止扱いで無償保管</li>
+<li>PriceLabs=弊社アカウントで契約、月次でホストに請求</li>
+<li>スタンダード契約時は民泊運営ルールが標準適用(物件個別カスタマイズ不可)</li>
+</ul>
+</div>
+</section>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+<p><strong style="color: rgba(255,255,255,0.9);">民泊管理バンク | 株式会社BizPato</strong></p>
+<p style="margin-top:8px;">本資料は v0.2 版です。最新の情報は別途ご確認ください。</p>
+</div>
+
+</body>
+</html>
